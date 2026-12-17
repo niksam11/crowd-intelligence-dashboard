@@ -4,7 +4,7 @@ A real-time **Crowd Management System** dashboard: live occupancy, today's footf
 
 Every number on screen comes from the Kloudspot staging backend (REST + Socket.IO). There is **no mock data** anywhere in the app.
 
-> **Live demo:** _add your Vercel / Netlify URL here_ · **Staging API:** `https://hiring-dev.internal.kloudspot.com` ([Swagger](https://hiring-dev.internal.kloudspot.com/api-docs/))
+> **Live demo:** https://niksam11.github.io/crowd-intelligence-dashboard/ · **Staging API:** `https://hiring-dev.internal.kloudspot.com` ([Swagger](https://hiring-dev.internal.kloudspot.com/api-docs/))
 
 ---
 
@@ -164,7 +164,7 @@ The contract was taken from Swagger and **checked against the live staging API**
 
 ## Deployment
 
-The app is a static SPA. Both config files are included:
+The app is a static SPA, deployed to **GitHub Pages** by `.github/workflows/deploy-pages.yml` on every push to `main` (it builds with `BASE_PATH=/<repo>/` and copies `index.html` to `404.html` for client-side routes). Vercel and Netlify configs are included too:
 
 - **Vercel:** import the repo, framework preset **Vite**, build `npm run build`, output `dist`. `vercel.json` rewrites every route to `index.html`.
 - **Netlify:** `netlify.toml` (build + SPA redirect) and `public/_redirects` are included. Connect the repo, or drag `dist/` into Netlify Drop.

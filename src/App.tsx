@@ -41,7 +41,7 @@ export default function App() {
     <ErrorBoundary>
       <PreferencesProvider>
         <MotionRoot>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
             <AuthProvider>
               <SiteProvider>
                 <SocketProvider>
